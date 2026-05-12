@@ -6,7 +6,12 @@
   "scripts": {
     "dev": "bun run --watch src/index.ts",
     "start": "bun run src/index.ts",
-    "migrate": "bun run src/db-migrate.ts"
+    "migrate": "bun run src/db-migrate.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "mqtt": "^5.15.1",
@@ -15,6 +20,12 @@
   "devDependencies": {
     "@types/bun": "latest",
     "@types/pg": "^8.15.5",
+    "@eslint/js": "^9.27.0",
+    "eslint": "^9.27.0",
+    "eslint-config-prettier": "^10.1.5",
+    "globals": "^16.1.0",
+    "prettier": "^3.5.3",
+    "typescript-eslint": "^8.32.1",
     "typescript": "^5.9.3"
   }
 }
