@@ -82,7 +82,10 @@ const server = Bun.serve({
         return posAgentHttp.getAgent(decodeURIComponent(agentDetailMatch[1] ?? ""));
       }
 
-      const agentCommandsMatch = extractPathParams(pathname, /^\/api\/v1\/pos-agents\/([^/]+)\/commands$/);
+      const agentCommandsMatch = extractPathParams(
+        pathname,
+        /^\/api\/v1\/pos-agents\/([^/]+)\/commands$/,
+      );
       if (agentCommandsMatch) {
         const agentId = decodeURIComponent(agentCommandsMatch[1] ?? "");
         if (request.method === "POST") {

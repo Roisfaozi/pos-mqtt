@@ -3,7 +3,7 @@ import { generateCommandId } from "../../shared/id.ts";
 import { publishCommandMessage } from "../../mqtt/publisher.ts";
 import type { MqttManager } from "../../mqtt/client.ts";
 import type { PosAgentService } from "../pos-agent/service.ts";
-import { PosCommandRepository } from "./repository.ts";
+import type { PosCommandRepository } from "./repository.ts";
 import type {
   CommandAckPayload,
   CommandEnvelope,
@@ -95,7 +95,10 @@ export class PosCommandService {
     return this.toResponse(row);
   }
 
-  public async handleCommandAck(topicAgentId: string | null, payload: CommandAckPayload): Promise<void> {
+  public async handleCommandAck(
+    topicAgentId: string | null,
+    payload: CommandAckPayload,
+  ): Promise<void> {
     const commandId = payload.command_id;
     if (!commandId) {
       console.warn("ACK payload missing command_id");
@@ -128,7 +131,10 @@ export class PosCommandService {
     });
   }
 
-  public async handleCommandResult(topicAgentId: string | null, payload: CommandResultPayload): Promise<void> {
+  public async handleCommandResult(
+    topicAgentId: string | null,
+    payload: CommandResultPayload,
+  ): Promise<void> {
     const commandId = payload.command_id;
     if (!commandId) {
       console.warn("RESULT payload missing command_id");

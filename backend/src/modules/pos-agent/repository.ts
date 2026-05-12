@@ -48,10 +48,7 @@ export class PosAgentRepository {
   }
 
   public async markEnrollmentTokenUsed(id: number): Promise<void> {
-    await query(
-      `UPDATE pos_agent_enrollment_tokens SET used_at = NOW() WHERE id = $1`,
-      [id],
-    );
+    await query(`UPDATE pos_agent_enrollment_tokens SET used_at = NOW() WHERE id = $1`, [id]);
   }
 
   public async upsertAgent(params: {
@@ -113,9 +110,7 @@ export class PosAgentRepository {
   }
 
   public async listAgents(): Promise<PosAgentRecord[]> {
-    const result = await query<PosAgentRecord>(
-      `SELECT * FROM pos_agents ORDER BY created_at DESC`,
-    );
+    const result = await query<PosAgentRecord>(`SELECT * FROM pos_agents ORDER BY created_at DESC`);
     return result.rows;
   }
 
@@ -128,7 +123,11 @@ export class PosAgentRepository {
     return result.rows[0] ?? null;
   }
 
-  public async updatePresence(agentId: string, status: PosAgentStatus, timestamp: Date): Promise<void> {
+  public async updatePresence(
+    agentId: string,
+    status: PosAgentStatus,
+    timestamp: Date,
+  ): Promise<void> {
     await query(
       `
         UPDATE pos_agents

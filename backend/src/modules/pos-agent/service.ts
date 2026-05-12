@@ -7,8 +7,13 @@ import {
   resolveAgentCommandResultsTopic,
   resolveAgentPresenceTopic,
 } from "../../mqtt/topics.ts";
-import { PosAgentRepository } from "./repository.ts";
-import type { CreateEnrollmentTokenInput, EnrollAgentInput, PresencePayload, PosAgentStatus } from "./types.ts";
+import type { PosAgentRepository } from "./repository.ts";
+import type {
+  CreateEnrollmentTokenInput,
+  EnrollAgentInput,
+  PresencePayload,
+  PosAgentStatus,
+} from "./types.ts";
 
 const POC_HARDCODED_ENROLLMENT_TOKEN = "TOKEN-KASIR-01";
 
@@ -147,7 +152,10 @@ export class PosAgentService {
     return record;
   }
 
-  public async handlePresence(topicAgentId: string | null, payload: PresencePayload): Promise<void> {
+  public async handlePresence(
+    topicAgentId: string | null,
+    payload: PresencePayload,
+  ): Promise<void> {
     const agentId = payload.agent_id || topicAgentId;
     if (!agentId) {
       console.warn("Presence payload missing agent_id");
@@ -162,7 +170,11 @@ export class PosAgentService {
 
     const status = this.normalizePresenceStatus(payload.status);
     const timestamp = payload.timestamp ? new Date(payload.timestamp) : new Date();
-    await this.repository.updatePresence(agentId, status, Number.isNaN(timestamp.getTime()) ? new Date() : timestamp);
+    await this.repository.updatePresence(
+      agentId,
+      status,
+      Number.isNaN(timestamp.getTime()) ? new Date() : timestamp,
+    );
   }
 
   private normalizePresenceStatus(status?: string): PosAgentStatus {
@@ -173,7 +185,11 @@ export class PosAgentService {
     return "online";
   }
 
-  private toAgentResponse(record: Awaited<ReturnType<PosAgentRepository["findAgentByAgentId"]>> extends infer T ? Exclude<T, null> : never) {
+  private toAgentResponse(
+    record: Awaited<ReturnType<PosAgentRepository["findAgentByAgentId"]>> extends infer T
+      ? Exclude<T, null>
+      : never,
+  ) {
     return {
       agent_id: record.agent_id,
       outlet_id: record.outlet_id,

@@ -42,9 +42,7 @@ async function ensureSchemaMigrations(): Promise<void> {
 }
 
 async function getAppliedMigrations(): Promise<Set<string>> {
-  const result = await pool.query<{ filename: string }>(
-    `SELECT filename FROM schema_migrations`,
-  );
+  const result = await pool.query<{ filename: string }>(`SELECT filename FROM schema_migrations`);
 
   return new Set(result.rows.map((row) => row.filename));
 }
