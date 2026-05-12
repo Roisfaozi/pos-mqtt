@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+backend/node_modules/
+
+# Bun
+.bun/
+
+# environment
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# build output
+dist/
+out/
+coverage/
+*.tsbuildinfo
+
+# logs
+*.log
+logs/
+
+# editor / OS files
+.DS_Store
+.idea/
+.vscode/
